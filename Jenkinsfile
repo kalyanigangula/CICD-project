@@ -1,0 +1,24 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Build') {
+            steps {
+                bat 'mvn clean package'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                bat 'docker build -t devops-cicd-app .'
+            }
+        }
+
+        stage('Docker Run') {
+            steps {
+                bat 'docker run --rm devops-cicd-app'
+            }
+        }
+    }
+}
